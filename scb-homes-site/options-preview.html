@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCB Homes — Color &amp; Animation Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --p-ink: #0f1115; --p-panel: #16181d; --p-panel2: #1c1f26; --p-border: #2a2e37;
+    --p-text: #e8e9ec; --p-sub: #9aa0ac;
+    --demo-navy: #0e3f5c; --demo-accent: #e85d2c; --demo-cream: #f1efea; --demo-graphite: #22262b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--p-ink); color: var(--p-text);
+    font-family: 'Inter', sans-serif; line-height: 1.6; padding-bottom: 100px;
+  }
+  h1, h2, h3 { font-family: 'Poppins', sans-serif; color: #fff; margin: 0 0 0.4em; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  header.top { padding: 56px 0 36px; border-bottom: 1px solid var(--p-border); }
+  header.top h1 { font-size: 2rem; }
+  header.top p { color: var(--p-sub); max-width: 640px; font-size: 1.02rem; }
+  .section-title { margin-top: 64px; margin-bottom: 8px; font-size: 1.5rem; }
+  .section-sub { color: var(--p-sub); max-width: 700px; margin-bottom: 32px; }
+  .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #e85d2c; margin-bottom: 10px; }
+
+  /* ===== Palette switcher hero mockup ===== */
+  .mockup {
+    border-radius: 14px; overflow: hidden; border: 1px solid var(--p-border);
+    background: var(--demo-navy);
+    transition: background 0.5s ease;
+  }
+  .mockup-hero {
+    position: relative; padding: 64px 40px 56px; overflow: hidden; isolation: isolate;
+    background: var(--demo-navy); transition: background 0.5s ease;
+  }
+  .mockup-hero .bp-grid {
+    position: absolute; inset: -20%; z-index: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .mockup-hero .blob {
+    position: absolute; width: 260px; height: 260px; border-radius: 24px; top: -60px; right: -40px;
+    background: var(--demo-accent); opacity: 0.18; transform: rotate(18deg); transition: background 0.5s ease;
+    animation: floaty 8s ease-in-out infinite;
+  }
+  @keyframes floaty { 0%,100%{transform:translateY(0) rotate(18deg);} 50%{transform:translateY(-16px) rotate(18deg);} }
+  .mockup-inner { position: relative; z-index: 1; max-width: 560px; }
+  .mockup-badge {
+    display: inline-block; background: var(--demo-accent); color: var(--demo-graphite);
+    font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 100px; margin-bottom: 14px; transition: background 0.5s ease, color 0.5s ease;
+  }
+  .mockup-hero h2 { color: #fff; font-size: 1.85rem; margin-bottom: 14px; }
+  .mockup-hero h2 span { color: var(--demo-accent); transition: color 0.5s ease; }
+  .mockup-hero p { color: rgba(255,255,255,0.8); margin-bottom: 22px; font-size: 0.95rem; }
+  .mockup-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .mockup-btn { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.85rem; padding: 11px 20px; border-radius: 6px; border: 2px solid transparent; cursor: default; }
+  .mockup-btn.primary { background: var(--demo-accent); color: var(--demo-graphite); transition: background 0.5s ease, color 0.5s ease; }
+  .mockup-btn.outline { background: transparent; border-color: rgba(255,255,255,0.55); color: #fff; }
+
+  .mockup-cards { background: var(--demo-cream); padding: 28px 40px; display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; transition: background 0.5s ease; }
+  .mockup-card { background: #fff; border-radius: 10px; padding: 18px; border: 1px solid rgba(0,0,0,0.06); }
+  .mockup-card .ic { width: 34px; height: 34px; border-radius: 7px; background: var(--demo-navy); margin-bottom: 10px; transition: background 0.5s ease; }
+  .mockup-card h4 { margin: 0 0 4px; font-family:'Poppins',sans-serif; font-size: 0.92rem; color: var(--demo-graphite); transition: color 0.5s ease; }
+  .mockup-card p { margin: 0; font-size: 0.8rem; color: #6b6f76; }
+
+  .palette-picker { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
+  .palette-swatch-btn {
+    display: flex; align-items: center; gap: 10px; background: var(--p-panel); border: 1.5px solid var(--p-border);
+    border-radius: 10px; padding: 8px 14px 8px 8px; cursor: pointer; transition: border-color 0.2s ease, transform 0.15s ease;
+    font-family: 'Inter', sans-serif; color: var(--p-text); font-size: 0.85rem;
+  }
+  .palette-swatch-btn:hover { transform: translateY(-2px); }
+  .palette-swatch-btn.is-active { border-color: #e85d2c; }
+  .swatch-dots { display: flex; }
+  .swatch-dots span { width: 16px; height: 16px; border-radius: 50%; margin-left: -5px; border: 2px solid var(--p-panel); }
+  .swatch-dots span:first-child { margin-left: 0; }
+
+  /* ===== Palette reference cards ===== */
+  .palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; }
+  .palette-card { background: var(--p-panel); border: 1px solid var(--p-border); border-radius: 12px; padding: 20px; }
+  .palette-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .palette-card .desc { color: var(--p-sub); font-size: 0.85rem; margin-bottom: 14px; }
+  .palette-strip { display: flex; height: 44px; border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+  .palette-strip div { flex: 1; }
+  .palette-hex { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 0.72rem; color: var(--p-sub); font-family: monospace; }
+
+  /* ===== Animation demo grid ===== */
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr)); gap: 20px; }
+  .demo-tile {
+    background: var(--p-panel); border: 1px solid var(--p-border); border-radius: 12px; overflow: hidden;
+  }
+  .demo-stage {
+    height: 180px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    background: var(--p-panel2);
+  }
+  .demo-info { padding: 14px 16px; }
+  .demo-info h4 { margin: 0 0 4px; font-family:'Poppins',sans-serif; font-size: 0.95rem; color: #fff; }
+  .demo-info p { margin: 0; color: var(--p-sub); font-size: 0.8rem; }
+  .demo-hint { display: inline-block; margin-top: 8px; font-size: 0.68rem; letter-spacing: 0.5px; text-transform: uppercase; color: #e85d2c; font-weight: 700; }
+
+  /* --- individual demo styles --- */
+
+  /* 1. Magnetic button */
+  .magnetic-btn {
+    padding: 12px 26px; border-radius: 8px; background: #e85d2c; color: #22262b; font-weight: 700;
+    font-family: 'Poppins', sans-serif; border: none; cursor: pointer; transition: transform 0.15s ease;
+  }
+
+  /* 2. 3D tilt card */
+  .tilt-stage { perspective: 700px; }
+  .tilt-card {
+    width: 150px; height: 100px; background: linear-gradient(135deg,#e85d2c,#c1521f); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; color: #22262b; font-weight: 700; font-family:'Poppins',sans-serif;
+    transition: transform 0.1s ease; transform-style: preserve-3d; box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+  }
+
+  /* 3. Text scramble */
+  .scramble-text { font-family: 'Poppins', sans-serif; font-size: 1.3rem; font-weight: 700; color: #fff; letter-spacing: 1px; }
+
+  /* 4. SVG line draw */
+  .draw-icon path { stroke-dasharray: 100; stroke-dashoffset: 100; animation: drawLine 2.4s ease-in-out infinite; }
+  @keyframes drawLine { 0% { stroke-dashoffset: 100; } 50% { stroke-dashoffset: 0; } 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+
+  /* 5. Split letter stagger */
+  .split-word span { display: inline-block; opacity: 0.15; transform: translateY(6px); font-family:'Poppins',sans-serif; font-size:1.4rem; font-weight:700; color:#fff; }
+
+  /* 6. Marquee */
+  .marquee-track { display: flex; gap: 40px; white-space: nowrap; animation: marquee 9s linear infinite; font-family:'Poppins',sans-serif; font-weight:700; color: #fff; font-size: 1rem; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-wrap { width: 100%; overflow: hidden; }
+  .marquee-track span { color: #e85d2c; margin-right: 10px; }
+
+  /* 7. Liquid blob */
+  .blob-demo { width: 130px; height: 130px; background: linear-gradient(135deg,#e85d2c,#0e3f5c); animation: blobMorph 6s ease-in-out infinite; }
+  @keyframes blobMorph {
+    0%,100% { border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%; }
+    34% { border-radius: 65% 35% 40% 60% / 55% 65% 35% 45%; }
+    67% { border-radius: 40% 60% 55% 45% / 35% 45% 55% 65%; }
+  }
+
+  /* 8. Gradient mesh */
+  .mesh-demo { position: absolute; inset: 0; }
+  .mesh-demo span { position: absolute; border-radius: 50%; filter: blur(30px); opacity: 0.55; }
+  .mesh-demo span:nth-child(1) { width: 140px; height: 140px; background: #e85d2c; top: -20px; left: -10px; animation: meshMove1 7s ease-in-out infinite; }
+  .mesh-demo span:nth-child(2) { width: 120px; height: 120px; background: #0e3f5c; bottom: -20px; right: 0; animation: meshMove2 8s ease-in-out infinite; }
+  .mesh-demo span:nth-child(3) { width: 90px; height: 90px; background: #c98a2e; bottom: 10px; left: 60px; animation: meshMove3 6s ease-in-out infinite; }
+  @keyframes meshMove1 { 0%,100%{transform:translate(0,0);} 50%{transform:translate(40px,30px);} }
+  @keyframes meshMove2 { 0%,100%{transform:translate(0,0);} 50%{transform:translate(-30px,-20px);} }
+  @keyframes meshMove3 { 0%,100%{transform:translate(0,0);} 50%{transform:translate(25px,-25px);} }
+
+  /* 9. Mask wipe reveal */
+  .wipe-demo {
+    font-family:'Poppins',sans-serif; font-weight: 800; font-size: 1.5rem; color: #fff;
+    clip-path: inset(0 100% 0 0); transition: clip-path 0.9s cubic-bezier(.16,1,.3,1);
+  }
+
+  /* 10. Sticky scale (simulated) */
+  .scale-demo { width: 140px; height: 100px; background: linear-gradient(135deg,#0e3f5c,#22262b); border-radius: 10px; transition: transform 0.6s cubic-bezier(.16,1,.3,1), border-radius 0.6s ease; }
+
+  /* 11. Spotlight border chase */
+  .chase-card {
+    width: 160px; height: 100px; border-radius: 12px; position: relative; background: var(--p-panel2);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.85rem;
+  }
+  .chase-card::before {
+    content: ""; position: absolute; inset: -2px; border-radius: 14px; padding: 2px;
+    background: conic-gradient(from 0deg, #e85d2c, transparent 30%, transparent 70%, #e85d2c);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: chaseSpin 3s linear infinite;
+  }
+  @keyframes chaseSpin { to { transform: rotate(360deg); } }
+
+  /* 12. Glassmorphism */
+  .glass-demo { position: relative; width: 100%; height: 100%; }
+  .glass-panel {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 150px; padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); color: #fff; font-size: 0.8rem; text-align:center;
+  }
+
+  /* 13. Odometer counter */
+  .odo-num { font-family:'Poppins',sans-serif; font-size: 2rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+
+  /* 14. Progress line draw */
+  .line-draw-text { font-family:'Poppins',sans-serif; font-weight:700; font-size:1.1rem; color:#fff; position:relative; display:inline-block; }
+  .line-draw-text::after {
+    content:""; position:absolute; left:0; bottom:-6px; height:3px; width:100%; background:#e85d2c;
+    transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(.16,1,.3,1);
+  }
+
+  .replay-btn {
+    background: transparent; border: 1px solid var(--p-border); color: var(--p-sub); font-size: 0.72rem;
+    padding: 4px 10px; border-radius: 100px; cursor: pointer; margin-top: 8px;
+  }
+  .replay-btn:hover { border-color: #e85d2c; color: #e85d2c; }
+
+  .bonus-list { background: var(--p-panel); border: 1px solid var(--p-border); border-radius: 12px; padding: 28px 32px; }
+  .bonus-list h3 { font-size: 1.1rem; }
+  .bonus-list ul { margin: 12px 0 0; padding-left: 20px; color: var(--p-sub); font-size: 0.92rem; }
+  .bonus-list li { margin-bottom: 10px; }
+  .bonus-list li strong { color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <span class="tag">Options — not final</span>
+    <h1>Color palettes &amp; animation ideas for SCB Homes</h1>
+    <p>Click a palette below to preview it live on your actual hero layout. Then browse the animation gallery — hover or click "replay" on each tile to trigger it. Nothing here is live on the real site yet; this is just for picking favorites.</p>
+  </header>
+
+  <h2 class="section-title">1. Color palettes</h2>
+  <p class="section-sub">Seven options, each pulling from an actual construction material or trade instead of generic corporate navy-and-gold — steel, concrete, blueprint paper, timber, copper, clay, brass. Click one to see it applied below.</p>
+
+  <div class="palette-picker" id="palette-picker"></div>
+
+  <div class="mockup">
+    <div class="mockup-hero">
+      <div class="bp-grid"></div>
+      <div class="blob"></div>
+      <div class="mockup-inner">
+        <span class="mockup-badge">Edmonton &amp; Calgary</span>
+        <h2>Infill homes built with a builder's discipline and a <span>developer's eye.</span></h2>
+        <p>SCB Homes Inc. delivers multi-family infill projects and basement developments from permit to possession.</p>
+        <div class="mockup-btns">
+          <div class="mockup-btn primary">Start Your Project</div>
+          <div class="mockup-btn outline">View Our Services</div>
+        </div>
+      </div>
+    </div>
+    <div class="mockup-cards">
+      <div class="mockup-card"><div class="ic"></div><h4>Multi-Family Building</h4><p>Triplexes &amp; row housing</p></div>
+      <div class="mockup-card"><div class="ic"></div><h4>Single-Family Building</h4><p>Coming soon</p></div>
+      <div class="mockup-card"><div class="ic"></div><h4>Basement Development</h4><p>Legal secondary suites</p></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">2. Palette reference</h2>
+  <p class="section-sub">Exact hex values for whichever one you want to move forward with (or mix — e.g. Blueprint's blue with Midnight Copper's accent).</p>
+  <div class="palette-grid" id="palette-grid"></div>
+
+  <h2 class="section-title">3. Animation idea gallery</h2>
+  <p class="section-sub">A working demo of each idea, isolated so you can judge the motion itself. "Hover" tiles react to your cursor; "Auto" tiles loop on their own; "Click" tiles need a tap on Replay.</p>
+  <div class="demo-grid" id="demo-grid"></div>
+
+  <h2 class="section-title">4. More ideas (not demoed, but on the table)</h2>
+  <div class="bonus-list">
+    <ul>
+      <li><strong>Horizontal scroll-jacked gallery</strong> — a project-photos or process-steps strip that scrolls sideways as the user scrolls down, pinned in place until it finishes.</li>
+      <li><strong>Sticky pinned image with scale/fade</strong> — a hero or section image stays fixed while content scrolls past it, then releases and shrinks away.</li>
+      <li><strong>Custom cursor</strong> — replace the system cursor with a small ring or dot that grows/changes color over links and buttons.</li>
+      <li><strong>Draggable/swipeable project or testimonial carousel</strong> — physical drag-to-scroll feel instead of arrow buttons.</li>
+      <li><strong>Section transition wipes</strong> — a diagonal or angled color wipe between sections instead of a hard cut, timed to scroll.</li>
+      <li><strong>Form success confetti/particle burst</strong> — a small celebratory burst of gold/rust particles when the contact form submits successfully.</li>
+      <li><strong>Noise/grain texture overlay</strong> — a very subtle animated grain layer over dark sections for a premium, filmic feel.</li>
+      <li><strong>Animated site statistics ticker</strong> in the footer — cities served, projects delivered, etc. scrolling continuously like a stock ticker.</li>
+      <li><strong>Page transition on internal links</strong> — a brief wipe/fade when navigating between pages instead of a hard reload flash.</li>
+      <li><strong>Scroll-linked progress bar</strong> — a thin accent-colored bar across the top of the page showing how far down you've scrolled.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const PALETTES = [
+  { id: 'steel-rust', name: 'Steel & Rust', desc: 'Job-site steel and oxidized copper flashing — industrial, confident, unmistakably construction.',
+    navy: '#1C1F26', accent: '#C1521F', cream: '#F3EFE7', graphite: '#1C1F26',
+    hex: ['#1C1F26 ink', '#5B6B79 steel', '#C1521F rust', '#F3EFE7 cream'] },
+  { id: 'concrete-ochre', name: 'Concrete & Ochre', desc: 'Poured concrete and raw timber tones — earthy, grounded, architectural.',
+    navy: '#24231F', accent: '#C98A2E', cream: '#F6F2E9', graphite: '#24231F',
+    hex: ['#24231F charcoal', '#8C8579 concrete', '#C98A2E ochre', '#F6F2E9 bone'] },
+  { id: 'blueprint', name: 'Blueprint Orange', desc: "Literal blueprint-paper blue with job-site safety orange — instantly reads \"builder,\" not \"startup.\"",
+    navy: '#0E3F5C', accent: '#E85D2C', cream: '#F1EFEA', graphite: '#22262B',
+    hex: ['#0E3F5C blueprint', '#22262B graphite', '#E85D2C safety-orange', '#F1EFEA paper'] },
+  { id: 'timber-forest', name: 'Timber & Forest', desc: 'Framing lumber and forested lots — warm, natural, grounded in the actual material of the build.',
+    navy: '#2E3A3F', accent: '#8A5A34', cream: '#F5F0E6', graphite: '#2E3A3F',
+    hex: ['#2E3A3F slate', '#8A5A34 timber', '#4B6B4F forest', '#F5F0E6 linen'] },
+  { id: 'midnight-copper', name: 'Midnight Copper', desc: 'Near-black with warm copper — moody and premium, reads upscale-developer rather than corporate.',
+    navy: '#0D1117', accent: '#C6712F', cream: '#EDEAE3', graphite: '#0D1117',
+    hex: ['#0D1117 midnight', '#C6712F copper', '#A79E90 warm gray', '#EDEAE3 off-white'] },
+  { id: 'sage-clay', name: 'Sage & Clay', desc: 'Softer, boutique-developer feel — best if you want premium/editorial over bold industrial.',
+    navy: '#414A3B', accent: '#BE6B4C', cream: '#EDE3D1', graphite: '#1E211B',
+    hex: ['#1E211B ink', '#414A3B sage', '#BE6B4C clay', '#EDE3D1 sand'] },
+  { id: 'ink-brass', name: 'Ink & Brass', desc: 'Keeps a navy base but swaps the shade and swaps gold for muted brass — same family, way less "default SaaS."',
+    navy: '#101B2C', accent: '#A9793B', cream: '#F2EEE3', graphite: '#23262B',
+    hex: ['#101B2C ink navy', '#A9793B brass', '#23262B charcoal', '#F2EEE3 cream'] },
+];
+
+const pickerEl = document.getElementById('palette-picker');
+const gridEl = document.getElementById('palette-grid');
+const root = document.documentElement;
+
+function applyPalette(p) {
+  root.style.setProperty('--demo-navy', p.navy);
+  root.style.setProperty('--demo-accent', p.accent);
+  root.style.setProperty('--demo-cream', p.cream);
+  root.style.setProperty('--demo-graphite', p.graphite);
+  document.querySelectorAll('.palette-swatch-btn').forEach(b => b.classList.toggle('is-active', b.dataset.id === p.id));
+}
+
+PALETTES.forEach((p, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'palette-swatch-btn' + (i === 2 ? ' is-active' : '');
+  btn.dataset.id = p.id;
+  btn.innerHTML = `<span class="swatch-dots"><span style="background:${p.navy}"></span><span style="background:${p.accent}"></span><span style="background:${p.cream}"></span></span> ${p.name}`;
+  btn.addEventListener('click', () => applyPalette(p));
+  pickerEl.appendChild(btn);
+
+  const card = document.createElement('div');
+  card.className = 'palette-card';
+  card.innerHTML = `
+    <h3>${p.name}</h3>
+    <div class="desc">${p.desc}</div>
+    <div class="palette-strip">
+      <div style="background:${p.navy}"></div>
+      <div style="background:${p.accent}"></div>
+      <div style="background:${p.cream}"></div>
+    </div>
+    <div class="palette-hex">${p.hex.map(h => `<span>${h}</span>`).join('')}</div>
+  `;
+  gridEl.appendChild(card);
+});
+// default to Blueprint Orange
+applyPalette(PALETTES[2]);
+
+/* ============ Animation demo gallery ============ */
+const demos = [
+  { title: 'Magnetic Button', tag: 'Hover', desc: 'Button nudges toward your cursor within a radius, then springs back.',
+    render(stage) {
+      const btn = document.createElement('button');
+      btn.className = 'magnetic-btn'; btn.textContent = 'Hover Me';
+      stage.appendChild(btn);
+      stage.addEventListener('mousemove', e => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width/2) * 0.3;
+        const y = (e.clientY - r.top - r.height/2) * 0.3;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      stage.addEventListener('mouseleave', () => btn.style.transform = 'translate(0,0)');
+    }},
+  { title: '3D Tilt Card', tag: 'Hover', desc: 'Card tilts in 3D perspective following your cursor position.',
+    render(stage) {
+      stage.classList.add('tilt-stage');
+      const card = document.createElement('div');
+      card.className = 'tilt-card'; card.textContent = 'Tilt me';
+      stage.appendChild(card);
+      stage.addEventListener('mousemove', e => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateY(${x*30}deg) rotateX(${-y*30}deg)`;
+      });
+      stage.addEventListener('mouseleave', () => card.style.transform = 'rotateY(0) rotateX(0)');
+    }},
+  { title: 'Text Scramble Reveal', tag: 'Auto', desc: 'Headline scrambles through random characters before resolving to the real word.',
+    render(stage) {
+      const el = document.createElement('div');
+      el.className = 'scramble-text'; el.textContent = 'BUILT RIGHT';
+      stage.appendChild(el);
+      const target = 'BUILT RIGHT';
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      function scramble() {
+        let iter = 0;
+        const interval = setInterval(() => {
+          el.textContent = target.split('').map((ch,i) => {
+            if (ch === ' ') return ' ';
+            if (i < iter) return target[i];
+            return chars[Math.floor(Math.random()*chars.length)];
+          }).join('');
+          iter += 0.5;
+          if (iter >= target.length) clearInterval(interval);
+        }, 40);
+      }
+      scramble();
+      setInterval(scramble, 3200);
+    }},
+  { title: 'SVG Line-Draw Icon', tag: 'Auto', desc: "Icon strokes draw themselves in, like the outline is being sketched live.",
+    render(stage) {
+      stage.innerHTML = `<svg class="draw-icon" width="70" height="70" viewBox="0 0 24 24" fill="none"><path d="M3 21V9L9 5V21M9 21V13L15 9V21M15 21V5L21 9V21M3 21H21" stroke="#e85d2c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/></svg>`;
+    }},
+  { title: 'Split-Letter Stagger', tag: 'Hover', desc: 'Each letter fades and lifts into place individually instead of the whole line at once.',
+    render(stage) {
+      const word = 'INFILL';
+      const wrap = document.createElement('div'); wrap.className = 'split-word';
+      word.split('').forEach(ch => { const s = document.createElement('span'); s.textContent = ch; wrap.appendChild(s); });
+      stage.appendChild(wrap);
+      function play() {
+        [...wrap.children].forEach((s, i) => {
+          s.style.transition = 'none'; s.style.opacity = 0.15; s.style.transform = 'translateY(6px)';
+          void s.offsetWidth;
+          setTimeout(() => {
+            s.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            s.style.opacity = 1; s.style.transform = 'translateY(0)';
+          }, i * 80);
+        });
+      }
+      stage.addEventListener('mouseenter', play);
+      play();
+    }},
+  { title: 'Marquee Ticker', tag: 'Auto', desc: 'Continuous horizontal scroll — good for a services or stats band.',
+    render(stage) {
+      stage.innerHTML = `<div class="marquee-wrap"><div class="marquee-track">
+        <span>&#9679;</span>MULTI-FAMILY <span>&#9679;</span>BASEMENT DEV <span>&#9679;</span>SINGLE-FAMILY <span>&#9679;</span>EDMONTON <span>&#9679;</span>CALGARY
+        <span>&#9679;</span>MULTI-FAMILY <span>&#9679;</span>BASEMENT DEV <span>&#9679;</span>SINGLE-FAMILY <span>&#9679;</span>EDMONTON <span>&#9679;</span>CALGARY
+      </div></div>`;
+    }},
+  { title: 'Liquid Blob Morph', tag: 'Auto', desc: 'An organic shape continuously morphs — nice as a soft decorative background element.',
+    render(stage) { stage.innerHTML = `<div class="blob-demo"></div>`; }},
+  { title: 'Gradient Mesh Background', tag: 'Auto', desc: 'Soft blurred color blobs drifting slowly — currently a big trend for hero backgrounds.',
+    render(stage) { stage.innerHTML = `<div class="mesh-demo"><span></span><span></span><span></span></div>`; }},
+  { title: 'Mask Wipe Reveal', tag: 'Click', desc: 'Text or an image reveals via an animated wipe instead of a fade.',
+    render(stage) {
+      const el = document.createElement('div'); el.className = 'wipe-demo'; el.textContent = 'ON SCHEDULE';
+      stage.appendChild(el);
+      function play() { el.style.clipPath = 'inset(0 100% 0 0)'; void el.offsetWidth; el.style.clipPath = 'inset(0 0% 0 0)'; }
+      play();
+      return play;
+    }},
+  { title: 'Sticky Scale (simulated)', tag: 'Click', desc: 'Simulates a scroll-pinned image that scales down as you continue scrolling past it.',
+    render(stage) {
+      const el = document.createElement('div'); el.className = 'scale-demo';
+      stage.appendChild(el);
+      function play() { el.style.transform = 'scale(1)'; el.style.borderRadius = '10px'; void el.offsetWidth; el.style.transform = 'scale(0.55)'; el.style.borderRadius = '50%'; }
+      return play;
+    }},
+  { title: 'Spotlight Border Chase', tag: 'Auto', desc: 'An animated gradient chases around a card border — nice for a "featured" card.',
+    render(stage) { stage.innerHTML = `<div class="chase-card">Featured</div>`; }},
+  { title: 'Glassmorphism Panel', tag: 'Auto', desc: 'Frosted, blurred glass panel over a moving background — modern, premium feel.',
+    render(stage) {
+      stage.innerHTML = `<div class="glass-demo"><div class="mesh-demo"><span></span><span></span><span></span></div><div class="glass-panel">Frosted panel over motion</div></div>`;
+    }},
+  { title: 'Odometer Counter', tag: 'Click', desc: 'Digits flip like an odometer rather than a plain count-up — more tactile.',
+    render(stage) {
+      const el = document.createElement('div'); el.className = 'odo-num'; el.textContent = '0';
+      stage.appendChild(el);
+      function play() {
+        let start = null; const dur = 1200; const end = 47;
+        function step(ts) { if (!start) start = ts; const p = Math.min((ts-start)/dur,1); el.textContent = Math.round(end * (1-Math.pow(1-p,3))); if (p<1) requestAnimationFrame(step); }
+        requestAnimationFrame(step);
+      }
+      play();
+      return play;
+    }},
+  { title: 'Progress Line Draw', tag: 'Hover', desc: 'An underline draws itself in on hover, like a pen stroke — nice for nav links or headings.',
+    render(stage) {
+      const el = document.createElement('div'); el.className = 'line-draw-text'; el.textContent = 'Hover this heading';
+      stage.appendChild(el);
+      stage.addEventListener('mouseenter', () => el.querySelector('&::after'));
+      el.addEventListener('mouseenter', () => {});
+      stage.addEventListener('mouseenter', () => { el.style.setProperty('--x','1'); });
+      // use a real ::after via class toggle
+      stage.addEventListener('mouseenter', () => el.classList.add('is-active'));
+      stage.addEventListener('mouseleave', () => el.classList.remove('is-active'));
+    }},
+];
+
+const demoGrid = document.getElementById('demo-grid');
+demos.forEach(d => {
+  const tile = document.createElement('div');
+  tile.className = 'demo-tile';
+  tile.innerHTML = `<div class="demo-stage"></div><div class="demo-info"><h4>${d.title}</h4><p>${d.desc}</p><span class="demo-hint">${d.tag === 'Auto' ? 'Auto-loop' : d.tag === 'Hover' ? 'Hover to try' : 'Click replay'}</span></div>`;
+  const stage = tile.querySelector('.demo-stage');
+  const replayFn = d.render(stage);
+  if (d.tag === 'Click' && replayFn) {
+    const btn = document.createElement('button');
+    btn.className = 'replay-btn'; btn.textContent = 'Replay';
+    btn.addEventListener('click', replayFn);
+    tile.querySelector('.demo-info').appendChild(btn);
+  }
+  demoGrid.appendChild(tile);
+});
+
+// fix line-draw-text underline via CSS class since ::after can't be targeted from JS directly
+const style = document.createElement('style');
+style.textContent = '.line-draw-text.is-active::after { transform: scaleX(1); }';
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>

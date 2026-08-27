@@ -62,47 +62,61 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ---------------------------------------------
-     Animated counters (elements with data-count-to)
+     Odometer-style digit counters (elements with data-count-to)
   --------------------------------------------- */
   var counters = document.querySelectorAll('[data-count-to]');
-  if (counters.length && !reduceMotion) {
-    var animateCounter = function (el) {
+  if (counters.length) {
+    var buildOdometer = function (el) {
       var target = el.getAttribute('data-count-to');
+      var m = target.match(/^(\D*)(\d+)(\D*)$/);
+      if (!m) { el.textContent = target; return; }
       var allNums = target.match(/\d+/g);
       if (!allNums || allNums.length > 1) {
-        // Not a simple "number + suffix" shape (e.g. "1-2-5-10") — just reveal it as-is.
+        // Not a simple "prefix + digits + suffix" shape (e.g. "1-2-5-10") — just reveal it as-is.
         el.textContent = target;
         return;
       }
-      var numMatch = target.match(/[\d.]+/);
-      if (!numMatch) return;
-      var endNum = parseFloat(numMatch[0]);
-      var prefix = target.slice(0, numMatch.index);
-      var suffix = target.slice(numMatch.index + numMatch[0].length);
-      var duration = 1400;
-      var startTime = null;
+      var prefix = m[1], digitsStr = m[2], suffix = m[3];
+      el.innerHTML = '';
+      if (prefix) el.appendChild(document.createTextNode(prefix));
 
-      function step(ts) {
-        if (!startTime) startTime = ts;
-        var progress = Math.min((ts - startTime) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        var current = endNum * eased;
-        var display = Number.isInteger(endNum) ? Math.round(current) : current.toFixed(1);
-        el.textContent = prefix + display + suffix;
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          el.textContent = target;
+      var strips = [];
+      digitsStr.split('').forEach(function (d) {
+        var col = document.createElement('span');
+        col.className = 'odo-col';
+        var strip = document.createElement('span');
+        strip.className = 'odo-strip';
+        for (var n = 0; n <= 9; n++) {
+          var digitSpan = document.createElement('span');
+          digitSpan.className = 'odo-digit';
+          digitSpan.textContent = String(n);
+          strip.appendChild(digitSpan);
         }
+        col.appendChild(strip);
+        el.appendChild(col);
+        strips.push({ strip: strip, target: parseInt(d, 10) });
+      });
+      if (suffix) el.appendChild(document.createTextNode(suffix));
+
+      if (reduceMotion) {
+        strips.forEach(function (s) { s.strip.style.transition = 'none'; s.strip.style.transform = 'translateY(-' + (s.target * 10) + '%)'; });
+        return;
       }
-      requestAnimationFrame(step);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          strips.forEach(function (s, i) {
+            s.strip.style.transitionDelay = (i * 0.08) + 's';
+            s.strip.style.transform = 'translateY(-' + (s.target * 10) + '%)';
+          });
+        });
+      });
     };
 
     if ('IntersectionObserver' in window) {
       var counterIo = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            animateCounter(entry.target);
+            buildOdometer(entry.target);
             counterIo.unobserve(entry.target);
           }
         });
@@ -111,12 +125,42 @@ document.addEventListener('DOMContentLoaded', function () {
     } else {
       counters.forEach(function (el) { el.textContent = el.getAttribute('data-count-to'); });
     }
-  } else if (counters.length) {
-    counters.forEach(function (el) { el.textContent = el.getAttribute('data-count-to'); });
   }
 
   /* ---------------------------------------------
-     Card spotlight glow (cursor-follow via CSS vars)
+     Text scramble reveal (elements with class "scramble")
+  --------------------------------------------- */
+  var scrambleEls = document.querySelectorAll('.scramble');
+  if (scrambleEls.length) {
+    var scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    var runScramble = function (el) {
+      var target = el.textContent;
+      if (reduceMotion) return;
+      var duration = 900;
+      var startTime = null;
+      function step(ts) {
+        if (!startTime) startTime = ts;
+        var progress = Math.min((ts - startTime) / duration, 1);
+        var revealCount = Math.floor(progress * target.length);
+        var out = '';
+        for (var i = 0; i < target.length; i++) {
+          var ch = target[i];
+          if (!/[a-zA-Z]/.test(ch) || i < revealCount) { out += ch; }
+          else { out += scrambleChars[Math.floor(Math.random() * scrambleChars.length)]; }
+        }
+        el.textContent = out;
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    };
+    scrambleEls.forEach(function (el) {
+      setTimeout(function () { runScramble(el); }, 350);
+    });
+  }
+
+  /* ---------------------------------------------
+     Card spotlight glow + 3D tilt (cursor-follow via CSS vars)
   --------------------------------------------- */
   if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('.card').forEach(function (card) {
@@ -126,6 +170,17 @@ document.addEventListener('DOMContentLoaded', function () {
         var y = ((e.clientY - rect.top) / rect.height) * 100;
         card.style.setProperty('--mx', x + '%');
         card.style.setProperty('--my', y + '%');
+
+        var px = (e.clientX - rect.left) / rect.width - 0.5;
+        var py = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty('--tilt-y', (px * 10) + 'deg');
+        card.style.setProperty('--tilt-x', (py * -10) + 'deg');
+        card.style.setProperty('--tilt-lift', '-6px');
+      });
+      card.addEventListener('mouseleave', function () {
+        card.style.setProperty('--tilt-x', '0deg');
+        card.style.setProperty('--tilt-y', '0deg');
+        card.style.setProperty('--tilt-lift', '0px');
       });
     });
   }
