@@ -538,8 +538,10 @@ ul { padding-left: 1.2em; color: var(--gray); }
   gap: 24px;
   text-align: center;
 }
+.stats--3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 760px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats--3 { grid-template-columns: repeat(1, 1fr); }
 }
 .stats .num {
   font-family: var(--font-head);

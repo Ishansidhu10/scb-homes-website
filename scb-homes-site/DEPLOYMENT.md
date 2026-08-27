@@ -13,16 +13,20 @@ bandwidth), plus whatever you pay to register the domain (see Step 1).
 
 ## 0. Before you start — placeholders to swap out
 
-Search the project for these and replace with your real info before launch:
+Real contact info is now wired in sitewide:
 
-- `info@scbhomesinc.ca` — placeholder contact email (appears in every page footer + contact page)
-- `(780) 000-0000` / `tel:+17800000000` — placeholder phone number
+- Email: `scbhomesinc@gmail.com`
+- Phone: `780-263-8610`
+- Service area: Edmonton, Alberta only
+
+Still placeholder / worth reviewing before launch:
+
 - Logo: `assets/logo.svg`, `assets/logo-white.svg`, `assets/mark.svg` — a placeholder
-  mark built from your known brand colors (Navy `#042C53`, Gold `#C9970A`) and an
+  mark built from the site's brand colors (Charcoal `#24231F`, Ochre `#C98A2E`) and an
   overlapping-squares concept. Swap in your real logo file whenever you have it —
   just keep the same filenames or update the `<img src="...">` references sitewide.
 - Copy throughout is written to be accurate to how SCB Homes actually operates
-  (infill focus, Edmonton/Calgary, NHBP Act 1-2-5-10 warranty, zoning-first
+  (infill focus, Edmonton, NHBP Act 1-2-5-10 warranty, zoning-first
   approach) — review it and adjust anything that doesn't match current reality.
 
 ---
@@ -102,9 +106,8 @@ Netlify Forms works automatically because `contact.html` already includes
 1. Go to **Site settings → Forms** in Netlify — you should see a form named
    `contact` listed after your first deploy.
 2. **Forms → Settings → Form notifications → Add notification → Email
-   notification** — enter the email address where you want submissions sent
-   (e.g. your real `info@scbhomesinc.ca` once that inbox exists, or your
-   personal email in the meantime).
+   notification** — enter `scbhomesinc@gmail.com` (the address already used
+   sitewide) as where you want submissions sent.
 3. Submit a test message through the live Contact page and confirm you
    receive the email.
 4. Spam protection is already built in via a hidden honeypot field
@@ -112,10 +115,11 @@ Netlify Forms works automatically because `contact.html` already includes
 
 ---
 
-## 5. Set up a real inbox for info@scbhomesinc.ca (optional but recommended)
+## 5. Optional: a branded inbox at your own domain
 
-If you register the domain through a registrar, you'll likely also want email
-at that domain. Two common low-cost paths:
+The site currently uses `scbhomesinc@gmail.com` everywhere, which works fine
+with Netlify Forms and costs nothing. If you later want a more professional
+`@scbhomesinc.ca` address instead, two common low-cost paths:
 - **Google Workspace** or **Microsoft 365** (~$7–8 CAD/user/month) — full
   inbox, calendar, etc.
 - **Email forwarding only** (often free with the registrar, e.g. Namecheap's
