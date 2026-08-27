@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | SCB Homes Inc.</title>
+<meta name="description" content="Get in touch with SCB Homes Inc. about multi-family building, basement development, or upcoming single-family projects in Edmonton and Calgary.">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="canonical" href="https://www.scbhomesinc.ca/contact.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a class="nav__logo" href="/" aria-label="SCB Homes Inc. home">
+      <img src="/assets/logo.svg" alt="SCB Homes Inc.">
+    </a>
+    <ul class="nav__links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/services.html">Services</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav__cta">
+      <a class="btn btn-primary" href="/contact.html">Get a Quote</a>
+      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero hero--page">
+  <div class="container">
+    <div class="hero__inner">
+      <span class="page-kicker"><a href="/">Home</a> / Contact</span>
+      <h1>Let's talk about your project.</h1>
+      <p class="lead">Whether you have a lot in mind, an existing basement to develop, or just want to be notified when single-family building opens up — tell us a bit about it below.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div>
+        <div id="form-success" class="form-success" role="status">
+          Thanks — your message has been sent. We'll be in touch shortly.
+        </div>
+
+        <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="honeypot">
+            <label>Don't fill this out if you're human: <input name="bot-field"></label>
+          </p>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+            <div class="form-field">
+              <label for="service">I'm Interested In</label>
+              <select id="service" name="service">
+                <option value="Multi-Family Building">Multi-Family Building</option>
+                <option value="Single-Family Building (Coming Soon)">Single-Family Building (Coming Soon)</option>
+                <option value="Basement Development">Basement Development</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Tell Us About Your Project</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Lot address, timeline, or any details that would help us respond."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          <p class="form-note">We typically respond within 1–2 business days.</p>
+        </form>
+      </div>
+
+      <div class="contact-info-card">
+        <h3>Contact Details</h3>
+        <p>Reach us directly, or use the form and we'll follow up.</p>
+
+        <div class="contact-info-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 8L10.89 13.26C11.5605 13.7028 12.4395 13.7028 13.11 13.26L21 8M5 19H19C20.1046 19 21 18.1046 21 17V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7V17C3 18.1046 3.89543 19 5 19Z" stroke="#C9970A" stroke-width="1.6"/></svg>
+          <div>
+            <strong>Email</strong>
+            <span><a href="mailto:info@scbhomesinc.ca" style="color:inherit;">info@scbhomesinc.ca</a></span>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M22 16.92V19.92C22 20.4728 21.5523 20.92 21 20.92C10.5066 20.92 2 12.4134 2 1.92004C2 1.36776 2.44772 0.920044 3 0.920044H6C6.55228 0.920044 7 1.36776 7 1.92004C7 3.42004 7.24 4.87004 7.7 6.22004C7.83 6.61004 7.73 7.05004 7.44 7.34004L5.9 8.88004C7.07 11.26 8.94 13.13 11.32 14.3L12.86 12.76C13.15 12.47 13.59 12.37 13.98 12.5C15.33 12.96 16.78 13.2 18.28 13.2C18.8323 13.2 19.28 13.6477 19.28 14.2V17.2" stroke="#C9970A" stroke-width="1.6"/></svg>
+          <div>
+            <strong>Phone</strong>
+            <span><a href="tel:+17800000000" style="color:inherit;">(780) 000-0000</a></span>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 22C12 22 20 16 20 10C20 5.58 16.42 2 12 2C7.58 2 4 5.58 4 10C4 16 12 22 12 22Z" stroke="#C9970A" stroke-width="1.6"/><circle cx="12" cy="10" r="3" stroke="#C9970A" stroke-width="1.6"/></svg>
+          <div>
+            <strong>Service Area</strong>
+            <span>Edmonton &amp; Calgary, Alberta</span>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 8V12L15 15M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#C9970A" stroke-width="1.6"/></svg>
+          <div>
+            <strong>Response Time</strong>
+            <span>1–2 business days</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/logo-white.svg" alt="SCB Homes Inc." style="height:34px;margin-bottom:14px;">
+        <p>Infill multi-family building and basement development across Edmonton and Calgary, Alberta.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/multi-family-building.html">Multi-Family Building</a></li>
+          <li><a href="/single-family-building.html">Single-Family Building</a></li>
+          <li><a href="/basement-development.html">Basement Development</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Edmonton &amp; Calgary, AB</li>
+          <li><a href="mailto:info@scbhomesinc.ca">info@scbhomesinc.ca</a></li>
+          <li><a href="tel:+17800000000">(780) 000-0000</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> SCB Homes Inc. All rights reserved.</span>
+      <span>Edmonton &amp; Calgary, Alberta</span>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="/js/main.js"></script>
+</body>
+</html>
