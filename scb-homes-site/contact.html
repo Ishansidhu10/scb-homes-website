@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | SCB Homes Inc.</title>
 <meta name="description" content="Get in touch with SCB Homes Inc. about multi-family building, basement development, or upcoming single-family projects in Edmonton and Calgary.">
@@ -35,8 +36,14 @@
 </header>
 
 <section class="hero hero--page">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="shape shape--1"></div>
+    <div class="shape shape--2"></div>
+    <div class="shape shape--3"></div>
+  </div>
   <div class="container">
-    <div class="hero__inner">
+    <div class="hero__inner reveal">
       <span class="page-kicker"><a href="/">Home</a> / Contact</span>
       <h1>Let's talk about your project.</h1>
       <p class="lead">Whether you have a lot in mind, an existing basement to develop, or just want to be notified when single-family building opens up — tell us a bit about it below.</p>
@@ -48,7 +55,7 @@
   <div class="container">
     <div class="contact-grid">
 
-      <div>
+      <div class="reveal reveal--left">
         <div id="form-success" class="form-success" role="status">
           Thanks — your message has been sent. We'll be in touch shortly.
         </div>
@@ -96,7 +103,7 @@
         </form>
       </div>
 
-      <div class="contact-info-card">
+      <div class="contact-info-card reveal reveal--right">
         <h3>Contact Details</h3>
         <p>Reach us directly, or use the form and we'll follow up.</p>
 

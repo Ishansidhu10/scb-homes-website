@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCB Homes Inc. | Infill Home Builders in Edmonton &amp; Calgary</title>
 <meta name="description" content="SCB Homes Inc. builds multi-family infill homes and basement developments across Edmonton and Calgary, with single-family builds coming soon. Licensed, warranty-registered, and project-managed from permit to possession.">
@@ -39,10 +40,16 @@
 </header>
 
 <section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="shape shape--1"></div>
+    <div class="shape shape--2"></div>
+    <div class="shape shape--3"></div>
+  </div>
   <div class="container">
-    <div class="hero__inner">
+    <div class="hero__inner reveal">
       <span class="badge">Edmonton &amp; Calgary</span>
-      <h1>Infill homes built with a builder's discipline and a developer's eye.</h1>
+      <h1>Infill homes built with a builder's discipline and a <span class="grad-text">developer's eye.</span></h1>
       <p class="lead">SCB Homes Inc. delivers multi-family infill projects and basement developments from permit to possession — managed in-house, on schedule, and built to Alberta's New Home Buyer Protection standards.</p>
       <div class="hero__actions">
         <a class="btn btn-primary" href="/contact.html">Start Your Project</a>
@@ -54,21 +61,21 @@
 
 <section class="section--navy section--tight">
   <div class="container">
-    <div class="stats">
+    <div class="stats reveal-stagger">
       <div>
-        <div class="num">2</div>
+        <div class="num" data-count-to="2">0</div>
         <div class="label">Cities Served</div>
       </div>
       <div>
-        <div class="num">3</div>
+        <div class="num" data-count-to="3">0</div>
         <div class="label">Core Services</div>
       </div>
       <div>
-        <div class="num">100%</div>
+        <div class="num" data-count-to="100%">0%</div>
         <div class="label">In-House Project Management</div>
       </div>
       <div>
-        <div class="num">1-2-5-10</div>
+        <div class="num" data-count-to="1-2-5-10">0</div>
         <div class="label">Year Warranty Structure</div>
       </div>
     </div>
@@ -77,12 +84,12 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">What We Build</span>
       <h2>Three ways we build value into every lot</h2>
       <p>From multi-family infill to basement suites, every project runs through the same disciplined process — accurate zoning analysis, transparent budgets, and warranty-registered construction.</p>
     </div>
-    <div class="grid grid--3">
+    <div class="grid grid--3 reveal-stagger">
 
       <div class="card">
         <div class="card__icon">
@@ -119,12 +126,12 @@
 <section class="section section--cream">
   <div class="container">
     <div class="split">
-      <div class="split-visual" aria-hidden="true">
+      <div class="split-visual reveal reveal--left" aria-hidden="true">
         <div class="sq" style="width:160px;height:160px;background:rgba(201,151,10,0.85);top:20px;left:20px;"></div>
-        <div class="sq" style="width:120px;height:120px;background:rgba(255,255,255,0.08);bottom:24px;right:32px;"></div>
-        <div class="sq" style="width:90px;height:90px;border:3px solid rgba(255,255,255,0.25);top:120px;right:60px;"></div>
+        <div class="sq" style="width:120px;height:120px;background:rgba(255,255,255,0.08);bottom:24px;right:32px;animation-delay:1.5s;"></div>
+        <div class="sq" style="width:90px;height:90px;border:3px solid rgba(255,255,255,0.25);top:120px;right:60px;animation-delay:0.7s;"></div>
       </div>
-      <div>
+      <div class="reveal reveal--right">
         <span class="eyebrow">Why SCB Homes</span>
         <h2>Development experience, not just construction</h2>
         <p>SCB Homes Inc. is built around infill development — we understand density bylaws, lot economics, and buyer protection compliance as well as we understand framing and finishing. That means fewer surprises for investors, buyers, and homeowners alike.</p>
@@ -150,7 +157,7 @@
 
 <section class="section">
   <div class="container">
-    <div class="cta-band">
+    <div class="cta-band reveal reveal--scale">
       <div>
         <h3>Have a lot or a project in mind?</h3>
         <p>Tell us about it — we'll walk you through what's possible.</p>

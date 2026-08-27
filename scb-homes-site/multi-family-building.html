@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multi-Family Building | SCB Homes Inc.</title>
 <meta name="description" content="SCB Homes Inc. builds triplexes, fourplexes, and row housing infill projects across Edmonton and Calgary, engineered around real zoning capacity.">
@@ -35,8 +36,14 @@
 </header>
 
 <section class="hero hero--page">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="shape shape--1"></div>
+    <div class="shape shape--2"></div>
+    <div class="shape shape--3"></div>
+  </div>
   <div class="container">
-    <div class="hero__inner">
+    <div class="hero__inner reveal">
       <span class="page-kicker"><a href="/">Home</a> / <a href="/services.html">Services</a> / Multi-Family Building</span>
       <h1>Multi-Family Building</h1>
       <p class="lead">Triplexes, fourplexes, and row housing designed to make full, code-compliant use of an infill lot — with basement suites built in from day one, not bolted on later.</p>
@@ -50,13 +57,13 @@
 <section class="section">
   <div class="container">
     <div class="split">
-      <div>
+      <div class="reveal reveal--left">
         <span class="eyebrow">How We Approach It</span>
         <h2>Density that's actually buildable — not just theoretical</h2>
         <p>Before a shovel goes in the ground, every SCB Homes multi-family project goes through a zoning and density review against the applicable bylaw for its municipality. That means we know what a lot can legally support — unit count, physical envelope, parking, and setbacks — before we commit to a design, not after.</p>
         <p>Every multi-family build includes basement suites by default, giving investors and owner-occupiers additional rentable space without a separate development phase.</p>
       </div>
-      <div class="split-visual" aria-hidden="true">
+      <div class="split-visual reveal reveal--right" aria-hidden="true">
         <div class="sq" style="width:150px;height:150px;background:rgba(201,151,10,0.85);top:24px;right:24px;"></div>
         <div class="sq" style="width:110px;height:110px;background:rgba(255,255,255,0.08);bottom:30px;left:30px;"></div>
         <div class="sq" style="width:80px;height:80px;border:3px solid rgba(255,255,255,0.25);bottom:120px;right:70px;"></div>
@@ -67,11 +74,11 @@
 
 <section class="section section--cream">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">What's Included</span>
       <h2>What a multi-family build with SCB Homes covers</h2>
     </div>
-    <div class="grid grid--3">
+    <div class="grid grid--3 reveal-stagger">
       <div class="card">
         <h3>Configurations</h3>
         <ul class="check-list">
@@ -102,7 +109,7 @@
 
 <section class="section">
   <div class="container">
-    <div class="cta-band">
+    <div class="cta-band reveal reveal--scale">
       <div>
         <h3>Have a lot you're considering for multi-family?</h3>
         <p>Send us the address and we'll assess what it can support.</p>

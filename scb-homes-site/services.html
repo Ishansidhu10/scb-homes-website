@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services | SCB Homes Inc.</title>
 <meta name="description" content="Multi-family infill building, basement development, and coming-soon single-family builds from SCB Homes Inc. in Edmonton and Calgary.">
@@ -35,8 +36,14 @@
 </header>
 
 <section class="hero hero--page">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="shape shape--1"></div>
+    <div class="shape shape--2"></div>
+    <div class="shape shape--3"></div>
+  </div>
   <div class="container">
-    <div class="hero__inner">
+    <div class="hero__inner reveal">
       <span class="page-kicker"><a href="/">Home</a> / Services</span>
       <h1>Built for density, permitted for peace of mind.</h1>
       <p class="lead">Every SCB Homes project starts with the same question: what does this lot actually allow, and how do we build it right? That discipline runs through all three of our service lines.</p>
@@ -46,7 +53,7 @@
 
 <section class="section">
   <div class="container">
-    <div class="grid grid--3">
+    <div class="grid grid--3 reveal-stagger">
 
       <div class="card">
         <div class="card__icon">
@@ -82,7 +89,7 @@
 
 <section class="section section--navy">
   <div class="container">
-    <div class="cta-band" style="background:transparent;border:1.5px solid rgba(255,255,255,0.2);padding:44px;">
+    <div class="cta-band reveal reveal--scale" style="background:transparent;border:1.5px solid rgba(255,255,255,0.2);padding:44px;">
       <div>
         <h3 style="color:#fff;">Not sure which service fits your lot?</h3>
         <p style="color:rgba(255,255,255,0.75);">Send us the address or plot plan and we'll tell you what's actually buildable.</p>

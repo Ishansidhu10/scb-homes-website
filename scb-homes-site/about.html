@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Us | SCB Homes Inc.</title>
 <meta name="description" content="SCB Homes Inc. is an Edmonton and Calgary infill developer and builder focused on multi-family construction and basement development.">
@@ -35,8 +36,14 @@
 </header>
 
 <section class="hero hero--page">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="shape shape--1"></div>
+    <div class="shape shape--2"></div>
+    <div class="shape shape--3"></div>
+  </div>
   <div class="container">
-    <div class="hero__inner">
+    <div class="hero__inner reveal">
       <span class="page-kicker"><a href="/">Home</a> / About</span>
       <h1>Built by people who think like developers, not just builders.</h1>
       <p class="lead">SCB Homes Inc. operates as an infill developer and builder across Edmonton and Calgary — combining construction management with a working knowledge of zoning, warranty compliance, and lot economics.</p>
@@ -47,13 +54,13 @@
 <section class="section">
   <div class="container">
     <div class="split">
-      <div>
+      <div class="reveal reveal--left">
         <span class="eyebrow">Our Approach</span>
         <h2>Development discipline applied to every build</h2>
         <p>SCB Homes Inc. was built around a simple idea: the best infill projects are the ones where the zoning math, the budget, and the construction schedule were all worked out before the first permit was filed. That's the standard we hold every project to, whether it's a multi-unit infill build or a single basement suite.</p>
         <p>We manage our projects in-house — from initial lot assessment and permitting through to subcontractor scheduling, site inspections, and final walkthrough — so there's one team accountable for the outcome from start to finish.</p>
       </div>
-      <div class="split-visual" aria-hidden="true">
+      <div class="split-visual reveal reveal--right" aria-hidden="true">
         <div class="sq" style="width:150px;height:150px;background:rgba(201,151,10,0.85);top:20px;left:30px;"></div>
         <div class="sq" style="width:110px;height:110px;background:rgba(255,255,255,0.08);bottom:24px;right:24px;"></div>
         <div class="sq" style="width:80px;height:80px;border:3px solid rgba(255,255,255,0.25);bottom:110px;left:100px;"></div>
@@ -64,11 +71,11 @@
 
 <section class="section section--cream">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">What Guides Us</span>
       <h2>The standards we build to</h2>
     </div>
-    <div class="grid grid--3">
+    <div class="grid grid--3 reveal-stagger">
       <div class="card">
         <div class="card__icon">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12L11 14L15 10M12 3L4 7V12C4 16.4 7.4 20.2 12 21C16.6 20.2 20 16.4 20 12V7L12 3Z" stroke="#C9970A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -96,7 +103,7 @@
 
 <section class="section">
   <div class="container">
-    <div class="cta-band">
+    <div class="cta-band reveal reveal--scale">
       <div>
         <h3>Want to work with us?</h3>
         <p>Tell us about your lot or project and we'll get back to you shortly.</p>

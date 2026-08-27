@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Single-Family Building (Coming Soon) | SCB Homes Inc.</title>
 <meta name="description" content="SCB Homes Inc. is bringing its infill project management approach to custom and spec single-family builds in Edmonton and Calgary. Coming soon.">
@@ -35,8 +36,14 @@
 </header>
 
 <section class="hero hero--page">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="shape shape--1"></div>
+    <div class="shape shape--2"></div>
+    <div class="shape shape--3"></div>
+  </div>
   <div class="container">
-    <div class="hero__inner">
+    <div class="hero__inner reveal">
       <span class="page-kicker"><a href="/">Home</a> / <a href="/services.html">Services</a> / Single-Family Building</span>
       <span class="badge">Coming Soon</span>
       <h1>Single-Family Building</h1>
@@ -50,12 +57,12 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">What to Expect</span>
       <h2>What we're building toward</h2>
       <p>Single-family builds will follow the same process as our infill projects: lot and zoning review, transparent budgeting, warranty-registered construction, and in-house project management from permit to possession.</p>
     </div>
-    <div class="grid grid--3">
+    <div class="grid grid--3 reveal-stagger">
       <div class="card">
         <div class="card__icon">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4H20V20H4V4Z" stroke="#C9970A" stroke-width="1.8"/><path d="M4 10H20" stroke="#C9970A" stroke-width="1.8"/></svg>
@@ -83,7 +90,7 @@
 
 <section class="section section--navy">
   <div class="container">
-    <div class="cta-band" style="background:transparent;border:1.5px solid rgba(255,255,255,0.2);padding:44px;">
+    <div class="cta-band reveal reveal--scale" style="background:transparent;border:1.5px solid rgba(255,255,255,0.2);padding:44px;">
       <div>
         <h3 style="color:#fff;">Want to be first in line?</h3>
         <p style="color:rgba(255,255,255,0.75);">Leave your details and we'll reach out as soon as single-family building opens up.</p>
