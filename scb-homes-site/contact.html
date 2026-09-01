@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://www.scbhomesinc.ca/contact.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -28,11 +28,12 @@
     </ul>
     <div class="nav__cta">
       <a class="btn btn-primary" href="/contact.html">Get a Quote</a>
-      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+      <button type="button" class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
+  <div class="nav__backdrop" aria-hidden="true"></div>
 </header>
 
 <section class="hero hero--page">
@@ -58,6 +59,9 @@
       <div class="reveal reveal--left">
         <div id="form-success" class="form-success" role="status">
           Thanks — your message has been sent. We'll be in touch shortly.
+        </div>
+        <div id="form-error" class="form-error" role="alert">
+          Something went wrong sending your message. Please try again, or email us directly at <a href="mailto:scbhomesinc@gmail.com">scbhomesinc@gmail.com</a>.
         </div>
 
         <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">

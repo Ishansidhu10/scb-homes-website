@@ -1,6 +1,7 @@
 /* ============================================
    SCB Homes Inc. — Site Stylesheet
    Brand: "Concrete & Ochre" — Charcoal #24231F / Ochre #C98A2E
+   Type: Fraunces (headings, serif) + Work Sans (body/UI)
    Bold & Modern redesign — animation system, custom
    graphics, and micro-interactions layered onto the
    original structure/content.
@@ -36,8 +37,9 @@
   --shadow-sm: 0 4px 12px rgba(36, 35, 31, 0.08);
   --shadow-lg: 0 24px 60px rgba(36, 35, 31, 0.22);
   --max-width: 1180px;
-  --font-head: 'Poppins', 'Segoe UI', Arial, sans-serif;
-  --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --font-head: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Work Sans', 'Segoe UI', Arial, sans-serif;
+  --font-ui: 'Work Sans', 'Segoe UI', Arial, sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --dur-fast: 0.2s;
@@ -46,7 +48,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
 
 /* No-JS fallback: if animations.js never runs, nothing stays hidden */
 .no-js .reveal,
@@ -141,7 +143,7 @@ ul { padding-left: 1.2em; color: var(--gray); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-head);
+  font-family: var(--font-ui);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 2px;
@@ -201,7 +203,7 @@ ul { padding-left: 1.2em; color: var(--gray); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-head);
+  font-family: var(--font-ui);
   font-weight: 600;
   font-size: 0.95rem;
   padding: 14px 28px;
@@ -269,7 +271,7 @@ ul { padding-left: 1.2em; color: var(--gray); }
 }
 .nav__links li { position: relative; }
 .nav__links a {
-  font-family: var(--font-head);
+  font-family: var(--font-ui);
   font-weight: 500;
   font-size: 0.95rem;
   color: var(--navy);
@@ -312,12 +314,31 @@ ul { padding-left: 1.2em; color: var(--gray); }
 .nav__toggle.is-active span:nth-child(2) { opacity: 0; }
 .nav__toggle.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+body.nav-open { overflow: hidden; }
+
+.nav__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(13, 12, 8, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.nav__backdrop.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
 @media (max-width: 860px) {
   .nav__links {
     position: fixed;
     top: 68px;
     left: 0;
     right: 0;
+    z-index: 95;
     background: var(--white);
     flex-direction: column;
     align-items: flex-start;
@@ -410,7 +431,7 @@ ul { padding-left: 1.2em; color: var(--gray); }
   display: inline-block;
   background: var(--gold);
   color: var(--navy);
-  font-family: var(--font-head);
+  font-family: var(--font-ui);
   font-weight: 700;
   font-size: 0.72rem;
   letter-spacing: 1.5px;
@@ -544,7 +565,7 @@ ul { padding-left: 1.2em; color: var(--gray); }
   .stats--3 { grid-template-columns: repeat(1, 1fr); }
 }
 .stats .num {
-  font-family: var(--font-head);
+  font-family: var(--font-ui);
   font-size: 2.3rem;
   font-weight: 700;
   color: var(--gold);
@@ -608,12 +629,14 @@ ul { padding-left: 1.2em; color: var(--gray); }
 .cta-band::before {
   content: "";
   position: absolute;
-  top: -50%; left: -10%;
+  top: -50%; right: -6%;
   width: 220px; height: 220px;
   background: rgba(255,255,255,0.18);
   border-radius: 50%;
   filter: blur(10px);
   animation: floatSlow 10s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
 }
 .cta-band h3 { color: var(--navy); margin-bottom: 4px; }
 .cta-band p { color: rgba(36, 35, 31,0.75); margin: 0; }
@@ -631,7 +654,7 @@ ul { padding-left: 1.2em; color: var(--gray); }
 .form-field { margin-bottom: 20px; }
 .form-field label {
   display: block;
-  font-family: var(--font-head);
+  font-family: var(--font-ui);
   font-weight: 600;
   font-size: 0.88rem;
   color: var(--navy);
@@ -691,25 +714,35 @@ ul { padding-left: 1.2em; color: var(--gray); }
   transition: transform var(--dur-fast) ease;
 }
 .contact-info-item:hover { transform: translateX(4px); }
-.contact-info-item strong { display: block; color: var(--white); font-family: var(--font-head); }
+.contact-info-item strong { display: block; color: var(--white); font-family: var(--font-ui); }
 .contact-info-item span { color: rgba(255,255,255,0.75); font-size: 0.95rem; }
 
-.form-success {
+.form-success,
+.form-error {
   display: none;
+  padding: 18px 20px;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  margin-bottom: 20px;
+  animation: popIn 0.4s var(--ease-spring);
+}
+.form-success {
   background: #eef7ee;
   border: 1px solid #bfe3bf;
   color: #245c24;
-  padding: 18px 20px;
-  border-radius: 8px;
-  font-family: var(--font-head);
-  font-weight: 500;
-  animation: popIn 0.4s var(--ease-spring);
 }
+.form-error {
+  background: #fbeceb;
+  border: 1px solid #f0c4c0;
+  color: #8a2c22;
+}
+.form-error a { color: inherit; text-decoration: underline; }
 @keyframes popIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
 
 /* Breadcrumb-ish page kicker */
 .page-kicker {
-  font-family: var(--font-head);
+  font-family: var(--font-ui);
   font-size: 0.85rem;
   color: rgba(255,255,255,0.65);
   margin-bottom: 12px;
@@ -789,7 +822,7 @@ body { animation: pageFade 0.5s ease both; }
   align-items: center;
   width: max-content;
   animation: tickerScroll 30s linear infinite;
-  font-family: var(--font-head);
+  font-family: var(--font-ui);
   font-weight: 600;
   font-size: 0.8rem;
   letter-spacing: 1.5px;
@@ -808,7 +841,7 @@ body { animation: pageFade 0.5s ease both; }
 .num {
   display: inline-flex;
   align-items: baseline;
-  font-family: var(--font-head);
+  font-family: var(--font-ui);
   font-size: 2.3rem;
   font-weight: 700;
   color: var(--gold);

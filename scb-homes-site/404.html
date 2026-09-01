@@ -5,10 +5,12 @@
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page Not Found | SCB Homes Inc.</title>
+<meta name="description" content="The page you're looking for may have moved. Head back to the SCB Homes Inc. homepage or get in touch with us directly.">
+<meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -25,20 +27,72 @@
     </ul>
     <div class="nav__cta">
       <a class="btn btn-primary" href="/contact.html">Get a Quote</a>
-      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+      <button type="button" class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
+  <div class="nav__backdrop" aria-hidden="true"></div>
 </header>
-<section class="section text-center" style="padding:140px 0;">
-  <div class="container">
-    <span class="eyebrow">404</span>
-    <h1>We couldn't find that page.</h1>
-    <p style="max-width:480px;margin:0 auto 28px;">The page you're looking for may have moved. Head back home or get in touch with us directly.</p>
-    <a class="btn btn-primary" href="/">Back to Home</a>
+<section class="hero hero--page">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="shape shape--1"></div>
+    <div class="shape shape--2"></div>
+    <div class="shape shape--3"></div>
+  </div>
+  <div class="container text-center">
+    <div class="hero__inner reveal" style="max-width:520px;margin:0 auto;">
+      <span class="eyebrow" style="justify-content:center;">404</span>
+      <h1><span class="scramble">We couldn't find that page.</span></h1>
+      <p class="lead">The page you're looking for may have moved. Head back home or get in touch with us directly.</p>
+      <div class="hero__actions" style="justify-content:center;">
+        <a class="btn btn-primary" href="/">Back to Home</a>
+        <a class="btn btn-outline" href="/contact.html">Contact Us</a>
+      </div>
+    </div>
   </div>
 </section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/logo-white.svg" alt="SCB Homes Inc." style="height:34px;margin-bottom:14px;">
+        <p>Infill multi-family building and basement development across Edmonton, Alberta.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="/multi-family-building.html">Multi-Family Building</a></li>
+          <li><a href="/single-family-building.html">Single-Family Building</a></li>
+          <li><a href="/basement-development.html">Basement Development</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Edmonton, AB</li>
+          <li><a href="mailto:scbhomesinc@gmail.com">scbhomesinc@gmail.com</a></li>
+          <li><a href="tel:+17802638610">780-263-8610</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> SCB Homes Inc. All rights reserved.</span>
+      <span>Edmonton, Alberta</span>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="/js/main.js"></script>
 </body>
 </html>

@@ -14,18 +14,26 @@ document.addEventListener('DOMContentLoaded', function () {
   --------------------------------------------- */
   var toggle = document.querySelector('.nav__toggle');
   var links = document.querySelector('.nav__links');
+  var navBackdrop = document.querySelector('.nav__backdrop');
   if (toggle && links) {
-    toggle.addEventListener('click', function () {
-      var isOpen = links.classList.toggle('is-open');
+    var setMenuOpen = function (isOpen) {
+      links.classList.toggle('is-open', isOpen);
       toggle.classList.toggle('is-active', isOpen);
       toggle.setAttribute('aria-expanded', String(isOpen));
+      if (navBackdrop) { navBackdrop.classList.toggle('is-visible', isOpen); }
+      document.body.classList.toggle('nav-open', isOpen);
+    };
+    toggle.addEventListener('click', function () {
+      setMenuOpen(!links.classList.contains('is-open'));
     });
     links.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        links.classList.remove('is-open');
-        toggle.classList.remove('is-active');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+      a.addEventListener('click', function () { setMenuOpen(false); });
+    });
+    if (navBackdrop) {
+      navBackdrop.addEventListener('click', function () { setMenuOpen(false); });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { setMenuOpen(false); }
     });
   }
 
@@ -222,6 +230,10 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       var data = new FormData(form);
       var submitBtn = form.querySelector('button[type="submit"]');
+      var successEl = document.getElementById('form-success');
+      var errorEl = document.getElementById('form-error');
+      if (successEl) { successEl.style.display = 'none'; }
+      if (errorEl) { errorEl.style.display = 'none'; }
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
 
       fetch('/', {
@@ -231,12 +243,11 @@ document.addEventListener('DOMContentLoaded', function () {
       })
         .then(function () {
           form.style.display = 'none';
-          var success = document.getElementById('form-success');
-          if (success) { success.style.display = 'block'; }
+          if (successEl) { successEl.style.display = 'block'; }
         })
         .catch(function () {
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send Message'; }
-          alert('Something went wrong sending your message. Please try again, or email us directly.');
+          if (errorEl) { errorEl.style.display = 'block'; }
         });
     });
   }
