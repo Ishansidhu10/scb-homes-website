@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.scbhomesinc.ca/</loc></url>
-  <url><loc>https://www.scbhomesinc.ca/services.html</loc></url>
-  <url><loc>https://www.scbhomesinc.ca/multi-family-building.html</loc></url>
-  <url><loc>https://www.scbhomesinc.ca/single-family-building.html</loc></url>
-  <url><loc>https://www.scbhomesinc.ca/basement-development.html</loc></url>
-  <url><loc>https://www.scbhomesinc.ca/about.html</loc></url>
-  <url><loc>https://www.scbhomesinc.ca/contact.html</loc></url>
+  <url><loc>https://scbhomesinc.com/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/legal-suites</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/basement-development</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/costs</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/permits</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/areas</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/areas/mill-woods</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/areas/southwest-edmonton</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/areas/north-edmonton</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/areas/west-edmonton</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/areas/central-edmonton</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/services</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/multi-family-building</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/single-family-building</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/about</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/contact</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://scbhomesinc.com/privacy</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

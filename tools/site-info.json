@@ -1,0 +1,15 @@
+{
+  "_how": "Fill in real details only, then run: node tools/build.mjs. Anything left null or empty stays off the website.",
+  "publicEmail": null,
+  "businessLicence": null,
+  "insurance": null,
+  "wcb": null,
+  "projectsCompleted": null,
+  "suitePriceRange": null,
+  "basementPriceRange": null,
+  "googleReviewsUrl": null,
+  "photos": [],
+  "_photoExample": { "src": "/assets/photos/suite-kitchen.jpg", "alt": "Finished suite kitchen in Mill Woods", "width": 1600, "height": 1067 },
+  "reviews": [],
+  "_reviewExample": { "text": "Exact words from the customer", "name": "First name", "source": "Google" }
+}
